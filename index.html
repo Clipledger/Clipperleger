@@ -9,13 +9,12 @@
 <meta property="og:description" content="Know if a clipping campaign is worth your time.">
 <meta name="theme-color" content="#111114">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111114'/%3E%3Ccircle cx='46' cy='46' r='8' fill='%2312B76A'/%3E%3C/svg%3E">
-<meta \1Clipper Ledger is a prototype tool for video clippers. A home page lets you pick what to do: check a clipping campaign and get a Campaign Reality Score from 0 to 100, compare campaigns, or log what they really paid. Bold, rounded look with a dark hero and light cards.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--soft:#EEF8F3;--card:#fff;--line:#E4E7EB;--ink:#0E0E10;--muted:#5B6270;--acc:#12B76A;--good:#067647;--mid:#9A6700;--bad:#C0291F;--dark:#111114;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0C0F;--soft:#17171C;--card:#17171C;--line:#2A2A33;--ink:#F5F5F7;--muted:#A1A1AD;--acc:#34D399;--good:#4ADE80;--mid:#FBBF24;--bad:#FF8A80;--dark:#1D1D24}}
 :root[data-theme="dark"]{--bg:#0C0C0F;--soft:#17171C;--card:#17171C;--line:#2A2A33;--ink:#F5F5F7;--muted:#A1A1AD;--acc:#34D399;--good:#4ADE80;--mid:#FBBF24;--bad:#FF8A80;--dark:#1D1D24}
-*{box-sizing:border-box}[hidden]{display:none}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'DM Sans',system-ui,-apple-system,sans-serif}
 h1,h2,.wm,.score,.opt b,.btn,.pill{font-family:Outfit,'DM Sans',system-ui,sans-serif}
@@ -26,7 +25,7 @@ main{max-width:600px;margin:0 auto;padding:0 18px 90px}
 .pill{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;cursor:pointer}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
 .tabs button{flex:none;padding:9px 16px;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:999px;font:500 15px 'DM Sans',sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tabs button[aria-selected=true],.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .hero{background:var(--dark);color:#fff;border-radius:28px;padding:30px 22px 22px;margin:6px 0 20px}
 .hero h1{font-size:42px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0 0 12px}
 .hero p{color:#C9CBD3;margin:0 0 18px}
@@ -62,6 +61,7 @@ details.faq[open] summary::after{content:"\00d7"}
 .opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 0;color:var(--ink);font:inherit;cursor:pointer}
 .opt .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
 .opt b{display:block;font-size:20px;line-height:1.25}
+.chipbtn{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:7px 14px;font:500 14px 'DM Sans',sans-serif;margin:0 8px 8px 0;cursor:pointer}
 .d,.muted{color:var(--muted)}
 .opt[disabled]{opacity:.55;cursor:default}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;display:none;max-width:90vw}
@@ -99,32 +99,65 @@ details.faq[open] summary::after{content:"\00d7"}
 <button class="opt" disabled><span class="n">4</span><span><b>See what other clippers got paid</b><span class="d">Coming later. It needs real reports from clippers first.</span></span></button>
 <div class="eyebrow" style="margin-top:34px"><i class="mk"></i>Questions</div>
 <h2>Good to know.</h2>
-<details class="faq"><summary>How is the score worked out?</summary><p class="d">It adds up four things: pay for your time (35 points), how safe the budget looks (25), whether your clips reach the minimum views (20) and how much a payout cap cuts (20). These weights are a first guess, not tested numbers.</p></details>
+<details class="faq"><summary>How is the score worked out?</summary><p class="d">It compares your hourly pay with the hourly pay you want, and checks whether the budget could run out, whether your clips reach the minimum views, and how much a payout cap cuts. Anything you leave out, like the budget, is left out of the score too, and the page tells you. The weights are a first guess, not tested numbers.</p></details>
 <details class="faq"><summary>Does it use data from clipping platforms?</summary><p class="d">No. It only uses the numbers you type in. It can't see real campaign budgets or whether you will be paid.</p></details>
 <details class="faq"><summary>Is my data private?</summary><p class="d">Your entries stay in this browser on your device and nothing is sent anywhere. Clearing your browser data erases them.</p></details>
-<details class="faq"><summary>Can I trust the score?</summary><p class="d">Treat it as a quick estimate that helps you ask the right questions. It is not a promise of pay or financial advice.</p></details>
+<details class="faq"><summary>Can I trust the score?</summary><p class="d">Treat it as a quick, honest estimate. It is only as good as the numbers you enter, and it can't see whether a campaign really pays. The more payments you log, the more it can use your own history instead of guesses. It is not a promise of pay or financial advice.</p></details>
 </section>
 
 <section id="check" hidden>
 <div class="card">
+<h2>Should you enter this campaign?</h2>
+<div class="tabs" role="group" aria-label="Campaign type" style="padding:0 0 12px"><button data-mode="cpm" aria-pressed="true">Pay per views</button><button data-mode="pool" aria-pressed="false">Prize pool</button></div>
+<div id="cpmBox">
 <div class="grid">
 <div><label for="c_rate">Pay per 1,000 views</label><input id="c_rate" type="number" inputmode="decimal" min="0" placeholder="2.00"></div>
-<div><label for="c_views">Views per clip</label><input id="c_views" type="number" inputmode="numeric" min="0" placeholder="50000"></div>
+<div><label for="c_views">Views you expect per clip</label><input id="c_views" type="number" inputmode="numeric" min="0" placeholder="50000"><span class="d" style="font-size:13px">Your recent average, or a cautious guess if you haven't made one yet.</span></div>
 </div>
-<label for="c_mins">Minutes to make one clip</label><input id="c_mins" type="number" inputmode="numeric" min="0" placeholder="25">
-<details><summary>More details (optional)</summary>
-<label for="c_name">Campaign name</label><input id="c_name" type="text">
 <div class="grid">
-<div><label for="c_min">Minimum views to be paid</label><input id="c_min" type="number" inputmode="numeric" min="0" placeholder="None"></div>
-<div><label for="c_max">Maximum payout per clip</label><input id="c_max" type="number" inputmode="decimal" min="0" placeholder="None"></div>
-<div><label for="c_fee">Fee %</label><input id="c_fee" type="number" inputmode="decimal" min="0" max="100" placeholder="0"></div>
-<div><label for="c_budget">Budget left</label><input id="c_budget" type="number" inputmode="decimal" min="0" placeholder="Unknown"></div>
-<div><label for="c_plan">Clips you plan to post</label><input id="c_plan" type="number" inputmode="numeric" min="1" value="5"></div>
-<div><label for="c_target">Target hourly pay</label><input id="c_target" type="number" inputmode="decimal" min="0" value="15"></div>
+<div><label for="c_mins">Minutes to make one clip</label><input id="c_mins" type="number" inputmode="numeric" min="0" placeholder="25"></div>
+<div><label for="c_target">Hourly pay you want</label><input id="c_target" type="number" inputmode="decimal" min="0" placeholder="e.g. 15"></div>
 </div>
-<label for="c_cur">Currency</label><select id="c_cur"><option value="USD">USD ($)</option><option value="ZAR">ZAR (R)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select>
-</details>
+<div class="grid">
+<div id="g_min" hidden><label for="c_min">Minimum views to be paid</label><input id="c_min" type="number" inputmode="numeric" min="0" placeholder="None"></div>
+<div id="g_max" hidden><label for="c_max">Maximum payout per clip</label><input id="c_max" type="number" inputmode="decimal" min="0" placeholder="None"></div>
+<div id="g_fee" hidden><label for="c_fee">Fee %</label><input id="c_fee" type="number" inputmode="decimal" min="0" max="100" placeholder="0"></div>
+<div id="g_appr" hidden><label for="c_appr">Your clips approved %</label><input id="c_appr" type="number" inputmode="decimal" min="0" max="100" placeholder="All"></div>
+<div id="g_days" hidden><label for="c_days">Days until you are paid</label><input id="c_days" type="number" inputmode="numeric" min="0" placeholder="Unknown"></div>
+</div>
+<div class="grid" id="g_budget" hidden>
+<div><label for="c_budget">Budget left</label><input id="c_budget" type="number" inputmode="decimal" min="0" placeholder="Unknown"></div>
+<div><label for="c_plan">Clips you plan to post</label><input id="c_plan" type="number" inputmode="numeric" min="1" placeholder="e.g. 5"></div>
+</div>
+<div id="g_name" hidden><label for="c_name">Campaign name</label><input id="c_name" type="text"></div>
+<div id="g_cur" hidden><label for="c_cur">Currency</label><select id="c_cur"><option value="USD">USD ($)</option><option value="ZAR">ZAR (R)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
+<p class="d" style="margin:16px 0 8px;font-size:14px">Want a sharper score? Add any of these (all optional):</p>
+<div><button type="button" class="chipbtn" data-add="g_min">+ Minimum views</button><button type="button" class="chipbtn" data-add="g_max">+ Maximum payout</button><button type="button" class="chipbtn" data-add="g_budget">+ Budget left</button><button type="button" class="chipbtn" data-add="g_fee">+ Fee</button><button type="button" class="chipbtn" data-add="g_appr">+ Approval rate</button><button type="button" class="chipbtn" data-add="g_days">+ Payment time</button><button type="button" class="chipbtn" data-add="g_name">+ Name</button><button type="button" class="chipbtn" data-add="g_cur">+ Currency</button></div>
+</div>
+<div id="poolBox" hidden>
+<div class="grid">
+<div><label for="p_pool">Prize pool size</label><input id="p_pool" type="number" inputmode="decimal" min="0" placeholder="5000"></div>
+<div><label for="p_total">Views so far, all creators</label><input id="p_total" type="number" inputmode="numeric" min="0" placeholder="20000000"></div>
+<div><label for="p_mine">Your expected views, all clips together</label><input id="p_mine" type="number" inputmode="numeric" min="0" placeholder="300000"></div>
+<div><label for="p_mins">Total minutes you will work</label><input id="p_mins" type="number" inputmode="numeric" min="0" placeholder="300"></div>
+</div>
+<label for="p_target">Hourly pay you want</label><input id="p_target" type="number" inputmode="decimal" min="0" placeholder="e.g. 15">
+<p class="d" style="font-size:13px;margin:8px 0 0">The total is usually on the campaign page. Not posted yet? A cautious guess for your views is fine.</p>
+<div class="grid">
+<div id="g_pmin" hidden><label for="p_min">Minimum views to qualify</label><input id="p_min" type="number" inputmode="numeric" min="0" placeholder="None"></div>
+<div id="g_pappr" hidden><label for="p_appr">Your clips approved %</label><input id="p_appr" type="number" inputmode="decimal" min="0" max="100" placeholder="All"></div>
+</div>
+<div class="grid" id="g_pfees" hidden>
+<div><label for="p_pfee">Fee taken from the pool %</label><input id="p_pfee" type="number" inputmode="decimal" min="0" max="100" placeholder="0"></div>
+<div><label for="p_fee">Fee on your share %</label><input id="p_fee" type="number" inputmode="decimal" min="0" max="100" placeholder="0"></div>
+</div>
+<div id="g_pgrow" hidden><label for="p_grow">Others' views by the end</label><select id="p_grow"><option value="1">Stay the same</option><option value="2" selected>Double</option><option value="4">Grow four times</option></select></div>
+<div id="g_pname" hidden><label for="p_name">Campaign name</label><input id="p_name" type="text"></div>
+<p class="d" style="margin:16px 0 8px;font-size:14px">Want a sharper score? Add any of these (all optional):</p>
+<div><button type="button" class="chipbtn" data-add="g_pmin">+ Minimum views</button><button type="button" class="chipbtn" data-add="g_pfees">+ Fees</button><button type="button" class="chipbtn" data-add="g_pappr">+ Approval rate</button><button type="button" class="chipbtn" data-add="g_pgrow">+ Change the growth guess</button><button type="button" class="chipbtn" data-add="g_pname">+ Name</button></div>
+</div>
 <p><button class="link" id="ex">Try an example</button></p>
+<div id="hist"></div>
 </div>
 <div class="card" id="result" aria-live="polite"></div>
 </section>
@@ -146,12 +179,13 @@ details.faq[open] summary::after{content:"\00d7"}
 <div><label for="e_date">Date paid</label><input id="e_date" type="date"></div>
 <div><label for="e_rej">Clips rejected</label><input id="e_rej" type="number" inputmode="numeric" min="0"></div>
 <div><label for="e_days">Days until paid</label><input id="e_days" type="number" inputmode="numeric" min="0"></div>
+<div><label for="e_clips">Clips you posted</label><input id="e_clips" type="number" inputmode="numeric" min="0"></div>
 </div></details>
 <button class="btn" id="addBtn">Save payment</button>
 </div>
 <div class="card" id="entries"></div>
 <div class="card"><h2>Back up your data</h2><p class="d" style="margin:0">Your entries live only in this browser. Download a backup file to keep them safe or move them to another device.</p>
-<button class="btn" id="bk">Download backup</button><button class="btn" id="rsBtn">Restore backup</button>
+<button class="btn" id="bk">Download backup</button><button class="btn" id="rsBtn">Restore backup</button><button class="btn" id="wipe" style="background:transparent;color:var(--ink);border:1.5px solid var(--line)">Delete all my data</button>
 <input id="rs" type="file" accept="application/json,.json" hidden></div>
 </section>
 <p class="muted" style="font-size:13px">Estimates from the numbers you type, not promises of pay. Your entries stay in this browser and are not shared. Not affiliated with any clipping platform. <a href="privacy.html" style="color:inherit">Privacy</a></p>
@@ -160,24 +194,55 @@ details.faq[open] summary::after{content:"\00d7"}
 <script>
 // LOGIC START
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function scoreOf(parts,haveTarget){
+  const on=parts.filter(x=>x.on),max=on.reduce((a,x)=>a+x.max,0);
+  return haveTarget&&max>0?Math.round(on.reduce((a,x)=>a+x.p,0)/max*100):null;
+}
 function evaluate(d){
+  const appr=d.appr===undefined?1:d.appr;
   const capViews=d.maxPay>0&&d.rate>0?d.maxPay/d.rate*1000:0;
   const under=d.min>0&&d.views<d.min;
   const paidViews=under?0:(capViews>0?Math.min(d.views,capViews):d.views);
-  const perClip=paidViews/1000*d.rate*(1-d.fee/100);
-  const total=perClip*d.plan;
+  const perClip=paidViews/1000*d.rate*(1-d.fee/100)*appr;
+  const total=paidViews/1000*d.rate*(1-d.fee/100)*d.plan;
   const hourly=d.mins>0?perClip/(d.mins/60):0;
   const lost=capViews>0&&d.views>capViews?(d.views-capViews)/d.views:0;
-  const coverage=d.budget!==null&&total>0?d.budget/total:null;
-  const parts={time:35*clamp(d.target>0?hourly/d.target:1,0,1),budget:coverage===null?12.5:25*clamp((coverage-0.5)/2.5,0,1),min:d.min>0?20*clamp((d.views/d.min-1)/2,0,1):20,cap:20*(1-lost)};
+  const coverage=d.budget!==null&&d.plan>0&&total>0?d.budget/total:null;
+  const parts=[
+    {k:'Pay for your time',max:35,on:d.target>0,p:35*clamp(d.target>0?hourly/d.target:0,0,1),need:'add the hourly pay you want'},
+    {k:'Budget safety',max:25,on:coverage!==null,p:coverage===null?0:25*clamp((coverage-0.5)/2.5,0,1),need:'add the budget left and how many clips you plan to post'},
+    {k:'Reaching the minimum',max:20,on:true,p:d.min>0?20*clamp((d.views/d.min-1)/2,0,1):20},
+    {k:'Cap impact',max:20,on:true,p:20*(1-lost)}];
   const ready=d.rate>0&&d.mins>0&&d.views>0;
-  const score=ready?Math.round(parts.time+parts.budget+parts.min+parts.cap):null;
-  return{ready,score,perClip,total,hourly,lost,coverage,parts,under};
+  return{ready,score:ready?scoreOf(parts,d.target>0):null,perClip,total,hourly,lost,coverage,parts,under};
+}
+function poolPayout(d,g){
+  const mine=d.mine*(d.appr===undefined?1:d.appr);
+  if(d.min>0&&mine<d.min)return 0;
+  return d.pool*(1-d.pfee/100)*(mine/(d.total*g+mine))*(1-d.fee/100);
+}
+function evaluatePool(d){
+  const ready=d.pool>0&&d.mine>0&&d.mins>0&&d.total>0;
+  const likely=poolPayout(d,d.grow),high=poolPayout(d,1),low=poolPayout(d,4);
+  const hourly=d.mins>0?likely/(d.mins/60):0;
+  const mine=d.mine*(d.appr===undefined?1:d.appr);
+  const under=d.min>0&&mine<d.min;
+  const share=mine/(d.total*d.grow+mine);
+  const parts=[
+    {k:'Pay for your time',max:40,on:d.target>0,p:40*clamp(d.target>0?hourly/d.target:0,0,1),need:'add the hourly pay you want'},
+    {k:'Reaching the minimum',max:30,on:true,p:d.min>0?(under?0:15+15*clamp(mine/d.min-1,0,1)):30},
+    {k:'Holding up if others post more',max:30,on:true,p:30*(high>0?clamp(low/high,0,1):0)}];
+  return{ready,score:ready?scoreOf(parts,d.target>0):null,likely,high,low,hourly,under,share,parts};
 }
 function summarize(log){
-  const t={paid:0,views:0,mins:0,rej:0},ds=[];
-  for(const e of log){t.paid+=e.paid;t.views+=e.views;t.mins+=e.mins;t.rej+=e.rej||0;if(e.days>0)ds.push(e.days)}
-  return{t,avgDays:ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:null,per1k:t.views>0?t.paid/t.views*1000:null,hourly:t.mins>0?t.paid/(t.mins/60):null};
+  const t={paid:0,views:0,mins:0,rej:0},ds=[],c={clips:0,views:0,mins:0,rej:0},by={};
+  for(const e of log){
+    t.paid+=e.paid;t.views+=e.views;t.mins+=e.mins;t.rej+=e.rej||0;if(e.days>0)ds.push(e.days);
+    if(e.clips>0){c.clips+=e.clips;c.views+=e.views;c.mins+=e.mins;c.rej+=Math.min(e.rej||0,e.clips)}
+    const b=by[e.name]||(by[e.name]={name:e.name,paid:0,views:0,mins:0});b.paid+=e.paid;b.views+=e.views;b.mins+=e.mins;
+  }
+  const list=Object.values(by).map(b=>({...b,hourly:b.mins>0?b.paid/(b.mins/60):null,per1k:b.views>0?b.paid/b.views*1000:null})).sort((a,b)=>(b.hourly===null?-1e9:b.hourly)-(a.hourly===null?-1e9:a.hourly));
+  return{t,list,clips:c.clips,viewsPerClip:c.clips>0?c.views/c.clips:null,minsPerClip:c.clips>0?c.mins/c.clips:null,approval:c.clips>0?1-c.rej/c.clips:null,avgDays:ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:null,per1k:t.views>0?t.paid/t.views*1000:null,hourly:t.mins>0?t.paid/(t.mins/60):null};
 }
 // LOGIC END
 const $=id=>document.getElementById(id);
@@ -185,31 +250,70 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={saved:[],log:[],cur:'USD'};
 try{const r=JSON.parse(localStorage.getItem('clSimple'));if(r&&Array.isArray(r.saved)&&Array.isArray(r.log))S=r}catch(e){}
 const persist=()=>{try{localStorage.setItem('clSimple',JSON.stringify(S))}catch(e){}};
-const money=n=>new Intl.NumberFormat(undefined,{style:'currency',currency:S.cur||'USD',maximumFractionDigits:2}).format(Number(n)||0);
+const money=n=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:S.cur||'USD',maximumFractionDigits:2}).format(Number(n)||0)}catch(e){return '$'+(Number(n)||0).toFixed(2)}};
 const num=n=>new Intl.NumberFormat().format(Number(n)||0);
-const v=id=>Math.max(0,parseFloat($(id).value)||0);
+const v=id=>Math.min(1e12,Math.max(0,parseFloat($(id).value)||0));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const blank=id=>$(id).value==='';
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000)}
-const BAND=s=>s>=80?{c:'good',l:'Strong deal',t:'Pays well for your time with low payout risk.'}:s>=55?{c:'mid',l:'Decent, with risks',t:'Pays reasonably, but read the warnings first.'}:{c:'bad',l:'Weak deal',t:'Probably not worth your time as entered.'};
-let last=null;
-function read(){return{name:$('c_name').value.trim()||'Untitled campaign',rate:v('c_rate'),views:v('c_views'),mins:v('c_mins'),min:v('c_min'),maxPay:v('c_max'),fee:Math.min(100,v('c_fee')),budget:blank('c_budget')?null:v('c_budget'),plan:Math.max(1,v('c_plan')||1),target:v('c_target')}}
+const BAND=s=>s>=80?{c:'good',l:'Strong deal',t:'Worth entering: it pays well for your time with low payout risk.'}:s>=55?{c:'mid',l:'Decent, with risks',t:'Worth a look, but read the warnings before you enter.'}:{c:'bad',l:'Weak deal',t:'Probably not worth entering as things stand.'};
+const partsHtml=ps=>{const off=ps.filter(x=>!x.on);return ps.filter(x=>x.on).map(x=>`<div class="row"><span>${x.k}</span><b>${Math.round(x.p)} of ${x.max}</b></div>`).join('')+(off.length?`<p class="muted" style="font-size:13px">Left out of the score: ${off.map(x=>x.k.toLowerCase()+' ('+x.need+')').join('; ')}.</p>`:'')};
+const basis=ps=>ps.some(x=>!x.on)?`<p class="d" style="margin:0 0 8px;font-size:13px">Based on ${ps.filter(x=>x.on).length} of ${ps.length} checks.</p>`:'';
+let last=null,mode='cpm',wipeArmed=false;
+function read(){return{name:$('c_name').value.trim()||money(v('c_rate'))+' per 1,000, '+num(v('c_views'))+' views',rate:v('c_rate'),views:v('c_views'),mins:v('c_mins'),min:v('c_min'),maxPay:v('c_max'),fee:Math.min(100,v('c_fee')),budget:blank('c_budget')?null:v('c_budget'),plan:v('c_plan'),target:v('c_target'),appr:blank('c_appr')?1:clamp(v('c_appr')/100,0,1),apprSet:!blank('c_appr'),days:v('c_days')}}
 function renderCheck(){
+  renderHist();
+  if(mode==='pool'){renderPool();return}
   const d=read(),r=evaluate(d);last={d,r};
-  if(!r.ready){$('result').innerHTML='<p class="muted" style="margin:0">Enter the pay rate, your expected views and minutes per clip to see the score.</p>';return}
+  if(!r.ready){$('result').innerHTML='<p class="muted" style="margin:0">Enter the pay rate, your expected views and minutes per clip to see the result.</p>';return}
+  if(r.score===null){$('result').innerHTML=`<p style="margin:0"><b>You would earn about ${money(r.hourly)} an hour.</b></p><p class="d" style="margin:6px 0 0">Add the hourly pay you want and you will get a score.</p>`;return}
   const b=BAND(r.score),w=[];
   if(r.under)w.push('Your expected views are below the minimum, so these clips would earn nothing.');
   if(r.lost>0)w.push('The payout cap stops about '+Math.round(r.lost*100)+'% of your views from being paid.');
   if(r.coverage!==null&&r.coverage<1)w.push('The budget left is smaller than the '+money(r.total)+' you plan to earn, so it could run out before all your clips are paid.');
   else if(r.coverage!==null&&r.coverage<2)w.push('The budget left is only '+r.coverage.toFixed(1)+' times what you plan to earn, and other clippers draw on it too.');
-  if(d.target>0&&r.hourly<d.target)w.push('Your hourly pay is below your target of '+money(d.target)+'.');
-  const p=r.parts,pt=(x,m)=>Math.round(x)+' of '+m,row=(a,c)=>`<div class="row"><span>${a}</span><b>${c}</b></div>`;
-  $('result').innerHTML=`<div class="eyebrow">CAMPAIGN REALITY SCORE</div><div class="score ${b.c}">${r.score}<small>/100</small></div><p><b>${b.l}.</b> ${b.t}</p>`
+  if(r.hourly<d.target)w.push('Your hourly pay is below the '+money(d.target)+' you want.');
+  if(d.apprSet&&d.appr<0.9)w.push('About '+Math.round((1-d.appr)*100)+'% of your clips would be rejected, and rejected clips pay nothing.');
+  if(d.days>=30)w.push('You may wait about '+d.days+' days to be paid, so plan for that.');
+  const row=(a,c)=>`<div class="row"><span>${a}</span><b>${c}</b></div>`;
+  $('result').innerHTML=`<div class="eyebrow">CAMPAIGN REALITY SCORE</div><div class="score ${b.c}">${r.score}<small>/100</small></div><p><b>${b.l}.</b> ${b.t}</p>`+basis(r.parts)
+  +`<p class="d" style="margin:0 0 8px;font-size:14px">Half the views: ${money(evaluate({...d,views:d.views/2}).hourly)} an hour. Double: ${money(evaluate({...d,views:d.views*2}).hourly)} an hour.${d.apprSet?'':' Assumes all your clips get approved.'}</p>`
   +w.slice(0,3).map(x=>`<div class="warn">${esc(x)}</div>`).join('')
   +`<details><summary>How this score adds up</summary>`
   +row('Earnings per clip at '+num(d.views)+' views',money(r.perClip))+row('Your hourly pay',money(r.hourly))
-  +row('Minimum qualifying views',d.min>0?num(d.min):'None')+row('Maximum payout per clip',d.maxPay>0?money(d.maxPay):'None')+row('Budget left',d.budget!==null?money(d.budget):'Not entered')
-  +row('Pay for your time',pt(p.time,35))+row('Budget safety'+(r.coverage===null?' (not entered)':''),pt(p.budget,25))+row('Reaching the minimum',pt(p.min,20))+row('Cap impact',pt(p.cap,20))
+  +row('Minimum qualifying views',d.min>0?num(d.min):'None entered')+row('Maximum payout per clip',d.maxPay>0?money(d.maxPay):'None entered')+(d.budget!==null?row('Budget left',money(d.budget)):'')
+  +partsHtml(r.parts)
   +`<p class="muted" style="font-size:13px">Uses only the numbers you entered, not reports from other clippers.</p></details>`
+  +`<button class="btn" id="saveBtn">Save to compare</button>`;
+}
+function reveal(id){
+  $(id).hidden=false;
+  const chip=document.querySelector('[data-add="'+id+'"]');if(chip)chip.hidden=true;
+  const i=$(id).querySelector('input,select');if(i&&i.focus)i.focus();
+}
+function setMode(m){
+  mode=m;$('cpmBox').hidden=m!=='cpm';$('poolBox').hidden=m!=='pool';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  renderCheck();
+}
+function renderPool(){
+  const d={appr:blank('p_appr')?1:clamp(v('p_appr')/100,0,1),apprSet:!blank('p_appr'),name:$('p_name').value.trim()||'Pool of '+money(v('p_pool')),pool:v('p_pool'),total:v('p_total'),mine:v('p_mine'),mins:v('p_mins'),min:v('p_min'),pfee:Math.min(100,v('p_pfee')),fee:Math.min(100,v('p_fee')),grow:Number($('p_grow').value)||2,target:v('p_target')};
+  const r=evaluatePool(d);last={d,r};
+  if(!r.ready){$('result').innerHTML='<p class="muted" style="margin:0">Enter the pool size, views so far, your expected views and your total minutes to see the result.</p>';return}
+  const G={1:'stay the same',2:'double',4:'grow four times'}[d.grow]||'double';
+  const pay=`<p style="margin:0 0 8px"><b>Estimated payout ${money(r.likely)}</b> <span class="d">(between ${money(r.low)} and ${money(r.high)})</span><br><span class="d">About ${money(r.hourly)} an hour, assuming others' views ${G}${d.apprSet?'':' and that all your clips are approved'}. Pools usually pay once, at the end.</span></p>`;
+  if(r.score===null){$('result').innerHTML=pay+'<p class="d" style="margin:0">Add the hourly pay you want and you will get a score.</p>';return}
+  const b=BAND(r.score),w=[];
+  if(r.under)w.push('Your expected views are below the minimum, so you would earn nothing.');
+  else if(r.low<r.high*0.4)w.push('Your share shrinks if others keep posting. If their views grow four times, you would get about '+money(r.low)+'.');
+  if(!r.under&&r.hourly<d.target)w.push('Your hourly pay is below the '+money(d.target)+' you want.');
+  const row=(a,c)=>`<div class="row"><span>${a}</span><b>${c}</b></div>`;
+  $('result').innerHTML=`<div class="eyebrow">CAMPAIGN REALITY SCORE</div><div class="score ${b.c}">${r.score}<small>/100</small></div><p><b>${b.l}.</b> ${b.t}</p>`+pay
+  +w.slice(0,3).map(x=>`<div class="warn">${esc(x)}</div>`).join('')
+  +`<details><summary>How this score adds up</summary>`
+  +row('Your share of all views',(r.share*100).toFixed(2)+'%')+row('Pool after its fee',money(d.pool*(1-d.pfee/100)))
+  +partsHtml(r.parts)
+  +`<p class="muted" style="font-size:13px">Your share is your views divided by everyone's views, yours included, so it is a little cautious. The range runs from others' views staying the same to growing four times. Real results depend on how many creators qualify.</p></details>`
   +`<button class="btn" id="saveBtn">Save to compare</button>`;
 }
 function renderCompare(){
@@ -217,9 +321,24 @@ function renderCompare(){
 }
 function renderEarn(){
   const s=summarize(S.log),row=(a,c)=>`<div class="row"><span>${a}</span><b>${c}</b></div>`;
-  $('sum').innerHTML='<h2>Your real numbers</h2>'+(S.log.length?row('Total paid',money(s.t.paid))+row('Real pay per 1,000 views',s.per1k===null?'n/a':money(s.per1k))+row('Real hourly pay',s.hourly===null?'n/a':money(s.hourly))+row('Clips rejected',s.t.rej)+row('Average days to get paid',s.avgDays===null?'n/a':Math.round(s.avgDays)):'<p class="muted">Add what a campaign paid you and your real numbers appear here.</p><button class="link" id="loadEx">Load example data</button>')+(S.log.some(e=>e.ex)?'<p><button class="link" id="clearEx">Clear example data</button></p>':'');
-  renderHome();
-  $('entries').innerHTML='<h2>Payments</h2>'+(S.log.length?S.log.map(e=>`<div class="row"><span>${esc(e.name)}<br><span class="muted">${esc(e.date)}, ${num(e.views)} views, ${e.mins} min${e.rej?', '+e.rej+' rejected':''}${e.days?', paid in '+e.days+' days':''}</span></span><b>${money(e.paid)} <button class="link" data-del="${e.id}">Delete</button></b></div>`).join(''):'<p class="muted">No payments yet.</p>');
+  let h='<h2>Your real numbers</h2>';
+  if(S.log.length){
+    h+=row('Total paid',money(s.t.paid))+row('Real pay per 1,000 views',s.per1k===null?'n/a':money(s.per1k))+row('Real hourly pay',s.hourly===null?'n/a':money(s.hourly))+row('Clips rejected',s.t.rej)+row('Average days to get paid',s.avgDays===null?'n/a':Math.round(s.avgDays));
+    if(s.clips>0)h+=row('Your average views per clip',num(Math.round(s.viewsPerClip)))+row('Your average minutes per clip',Math.round(s.minsPerClip))+row('Clips approved',Math.round(s.approval*100)+'%');
+    h+='<h2 style="margin-top:20px">By campaign</h2>'+s.list.map(b=>row(esc(b.name),(b.hourly===null?'n/a':money(b.hourly)+' an hour')+'<br><span class="muted">'+(b.per1k===null?'n/a':money(b.per1k))+' per 1,000 views</span>')).join('');
+  }else h+='<p class="muted">Add what a campaign paid you and your real numbers appear here.</p><button class="link" id="loadEx">Load example data</button>';
+  if(S.log.some(e=>e.ex))h+='<p><button class="link" id="clearEx">Clear example data</button></p>';
+  $('sum').innerHTML=h;
+  $('entries').innerHTML='<h2>Payments</h2>'+(S.log.length?S.log.map(e=>`<div class="row"><span>${esc(e.name)}<br><span class="muted">${esc(e.date)}, ${num(e.views)} views, ${e.mins} min${e.clips?', '+e.clips+' clips':''}${e.rej?', '+e.rej+' rejected':''}${e.days?', paid in '+e.days+' days':''}</span></span><b>${money(e.paid)} <button class="link" data-del="${e.id}">Delete</button></b></div>`).join(''):'<p class="muted">No payments yet.</p>');
+  renderHome();renderHist();
+}
+function renderHist(){
+  const s=summarize(S.log);
+  $('hist').innerHTML=mode==='cpm'&&s.clips>0?`<div class="warn">From your logged clips: about ${num(Math.round(s.viewsPerClip))} views and ${Math.round(s.minsPerClip)} minutes per clip, ${Math.round(s.approval*100)}% approved. <button class="link" id="useHist">Use these numbers</button></div>`:'';
+}
+function useHistory(){
+  const s=summarize(S.log);
+  if(s.clips>0){$('c_views').value=Math.round(s.viewsPerClip);$('c_mins').value=Math.round(s.minsPerClip);$('c_appr').value=Math.round(s.approval*100);reveal('g_appr');renderCheck()}
 }
 function go(name){
   document.querySelectorAll('[role=tab]').forEach(t=>{const on=t.dataset.t===name;$(t.dataset.t).hidden=!on;t.setAttribute('aria-selected',on)});
@@ -231,22 +350,31 @@ function renderHome(){
   box.hidden=!S.log.length;
   if(S.log.length)box.innerHTML='<div class="eyebrow">HOW YOU ARE DOING</div><div class="row"><span>Total paid</span><b>'+money(s.t.paid)+'</b></div><div class="row"><span>Real hourly pay</span><b>'+(s.hourly===null?'n/a':money(s.hourly))+'</b></div><div class="row"><span>Average days to get paid</span><b>'+(s.avgDays===null?'n/a':Math.round(s.avgDays))+'</b></div>';
 }
-$('check').addEventListener('input',e=>{if(e.target.id==='c_cur'){S.cur=e.target.value;persist()}renderCheck()});
+$('check').addEventListener('input',e=>{if(e.target.id==='c_target'||e.target.id==='p_target'){S.target=e.target.value;persist()}
+  if(e.target.id==='c_cur'){S.cur=e.target.value;persist()}renderCheck()});
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-go]')||e.target,d=t.dataset;
   if(t.id==='saveBtn'&&last&&last.r.ready){if(S.saved.length>=3){toast('Remove a saved campaign first.');return}S.saved.push({id:Date.now(),name:last.d.name,score:last.r.score,hourly:last.r.hourly});persist();renderCompare();toast('Saved to Compare.')}
   if(d.go)go(d.go);
+  if(d.mode)setMode(d.mode);
+  if(d.add){reveal(d.add);return}
   if(d.rm){S.saved=S.saved.filter(x=>x.id!=d.rm);persist();renderCompare()}
   if(d.del){S.log=S.log.filter(x=>x.id!=d.del);persist();renderEarn()}
-  if(t.id==='loadEx'){S.log=[{id:1,ex:1,name:'Example campaign A',date:'2026-12-18',views:42000,paid:84,mins:360,rej:1,days:9},{id:2,ex:1,name:'Example campaign B',date:'2026-12-12',views:30500,paid:61,mins:300,rej:0,days:21},{id:3,ex:1,name:'Example campaign C',date:'2026-12-05',views:19900,paid:39.5,mins:240,rej:3,days:34}];persist();renderEarn()}
+  if(t.id==='useHist'){useHistory();return}
+  if(t.id==='wipe'){
+    if(!wipeArmed){wipeArmed=true;t.textContent='Tap again to delete everything';setTimeout(()=>{wipeArmed=false;t.textContent='Delete all my data'},4000);return}
+    wipeArmed=false;S.log=[];S.saved=[];persist();renderCompare();renderEarn();renderCheck();t.textContent='Delete all my data';toast('All data deleted.');return;
+  }
+  if(t.id==='loadEx'){S.log=[{id:1,ex:1,name:'Example campaign A',date:'2026-12-18',views:42000,paid:84,mins:360,rej:1,days:9,clips:6},{id:2,ex:1,name:'Example campaign B',date:'2026-12-12',views:30500,paid:61,mins:300,rej:0,days:21,clips:5},{id:3,ex:1,name:'Example campaign C',date:'2026-12-05',views:19900,paid:39.5,mins:240,rej:3,days:34,clips:4}];persist();renderEarn()}
   if(t.id==='clearEx'){S.log=S.log.filter(x=>!x.ex);persist();renderEarn()}
-  if(t.id==='ex'){Object.entries({c_name:'Example campaign',c_rate:2,c_views:50000,c_mins:25,c_min:5000,c_max:100,c_fee:0,c_budget:500,c_plan:6,c_target:15}).forEach(([k,x])=>$(k).value=x);document.querySelector('#check details').open=true;renderCheck()}
+  if(t.id==='ex'&&mode==='pool'){Object.entries({p_name:'Example pool',p_pool:5000,p_total:20000000,p_mine:300000,p_mins:300,p_min:100000,p_pfee:0,p_fee:10,p_grow:2,p_target:15}).forEach(([k,x])=>$(k).value=x);['g_pname','g_pmin','g_pfees','g_pgrow'].forEach(id=>reveal(id));renderCheck();return}
+  if(t.id==='ex'){Object.entries({c_name:'Example campaign',c_rate:2,c_views:50000,c_mins:25,c_min:5000,c_max:100,c_fee:0,c_budget:500,c_plan:6,c_target:15}).forEach(([k,x])=>$(k).value=x);['g_name','g_min','g_max','g_budget'].forEach(id=>reveal(id));renderCheck()}
 });
 $('addBtn').onclick=()=>{
   const name=$('e_name').value.trim();
   if(!name){toast('Add a campaign name first.');return}
-  S.log.unshift({id:Date.now(),name,date:$('e_date').value||new Date().toISOString().slice(0,10),views:v('e_views'),paid:v('e_paid'),mins:v('e_mins'),rej:v('e_rej'),days:v('e_days')});
-  persist();['e_name','e_views','e_paid','e_mins','e_rej','e_days'].forEach(id=>$(id).value='');renderEarn();toast('Payment saved.');
+  S.log.unshift({id:Date.now(),name,date:$('e_date').value||today(),views:v('e_views'),paid:v('e_paid'),mins:v('e_mins'),rej:v('e_rej'),days:v('e_days'),clips:v('e_clips')});
+  persist();['e_name','e_views','e_paid','e_mins','e_rej','e_days','e_clips'].forEach(id=>$(id).value='');renderEarn();toast('Payment saved.');
 };
 $('bk').onclick=()=>{
   const a=document.createElement('a');
@@ -257,15 +385,17 @@ $('rsBtn').onclick=()=>$('rs').click();
 function restore(text){
   try{
     const j=JSON.parse(text);if(!j||j.app!=='clipper-ledger'||!j.data)throw 0;
-    const d=j.data,n=x=>Math.max(0,Number(x)||0),str=x=>String(x||'').slice(0,120);
+    const d=j.data,n=x=>Math.min(1e12,Math.max(0,Number(x)||0)),str=x=>String(x||'').slice(0,120);
     S.saved=(Array.isArray(d.saved)?d.saved:[]).slice(0,3).map(c=>({id:n(c.id)||Date.now(),name:str(c.name),score:n(c.score),hourly:n(c.hourly)}));
-    S.log=(Array.isArray(d.log)?d.log:[]).slice(0,500).map(e=>({id:n(e.id)||Date.now(),name:str(e.name),date:str(e.date),views:n(e.views),paid:n(e.paid),mins:n(e.mins),rej:n(e.rej),days:n(e.days),ex:e.ex?1:0}));
+    S.log=(Array.isArray(d.log)?d.log:[]).slice(0,500).map(e=>({id:n(e.id)||Date.now(),name:str(e.name),date:str(e.date),views:n(e.views),paid:n(e.paid),mins:n(e.mins),rej:n(e.rej),days:n(e.days),clips:n(e.clips),ex:e.ex?1:0}));
     S.cur=['USD','ZAR','EUR','GBP'].includes(d.cur)?d.cur:'USD';
     persist();$('c_cur').value=S.cur;renderCheck();renderCompare();renderEarn();toast('Backup restored.');return true;
   }catch(x){toast('That file is not a Clipper Ledger backup.');return false}
 }
 $('rs').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>2e6){toast('That file is too large.');return}f.text().then(restore)};
 $('c_cur').value=S.cur||'USD';
+if(S.target){$('c_target').value=S.target;$('p_target').value=S.target}
+try{localStorage.setItem('clTest','1');localStorage.removeItem('clTest')}catch(e){setTimeout(()=>toast('This browser is not saving data, so entries will be lost when you close the page.'),600)}
 renderCheck();renderCompare();renderEarn();renderHome();
 </script>
 </body>
